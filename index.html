@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Portfólio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- ==================== NAVEGAÇÃO ==================== -->
+    <nav>
+        <ul>
+            <li><a href="#home">Início</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#projetos">Projetos</a></li>
+        </ul>
+    </nav>
+
+    <!-- ==================== SEÇÃO HERO ==================== -->
+    <section class="hero" id="home">
+        <div>
+            <h1>Nicolas Augusto & Victor Hugo</h1>
+            <p>Desenvolvedores Web</p>
+        </div>
+    </section>
+
+    <!-- ==================== SEÇÃO SOBRE ==================== -->
+    <section class="sobre" id="sobre">
+        <h2>Sobre Nós</h2>
+        <div class="foto-perfil">👨‍💻</div>
+        <p>Somos Nicolas Augusto e Victor Hugo, desenvolvedores web apaixonados por criar soluções digitais. Especializados em HTML, CSS e JavaScript.</p>
+    </section>
+
+    <!-- ==================== SEÇÃO PROJETOS ==================== -->
+    <section class="projetos" id="projetos">
+        <h2>Meus Projetos</h2>
+        <div class="projetos-grid">
+            <!-- Projeto 1 -->
+            <div class="projeto">
+                <div class="projeto-icon">🚀</div>
+                <h3>Landing Page</h3>
+                <p>Site responsivo moderno</p>
+            </div>
+
+            <!-- Projeto 2 -->
+            <div class="projeto">
+                <div class="projeto-icon">📱</div>
+                <h3>App de Tarefas</h3>
+                <p>Gerenciador de tarefas</p>
+            </div>
+
+            <!-- Projeto 3 -->
+            <div class="projeto">
+                <div class="projeto-icon">🎨</div>
+                <h3>Portfólio</h3>
+                <p>Site criativo e interativo</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer>
+        <div class="redes-sociais">
+            <a href="#" title="GitHub">🐙</a>
+            <a href="#" title="LinkedIn">💼</a>
+            <a href="#" title="Twitter">🐦</a>
+        </div>
+        <p>&copy; 2025 Nicolas Augusto & Victor Hugo</p>
+    </footer>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // ==================== SCROLL SUAVE ====================
+        // Adiciona scroll suave ao clicar nos links do menu
+        document.querySelectorAll('a[href^="#"]').forEach(link => {
+            link.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                // Pega o elemento de destino
+                const target = document.querySelector(this.getAttribute('href'));
+                
+                if (target) {
+                    // Scroll suave até o elemento
+                    window.scrollTo({
+                        top: target.offsetTop - 60,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // ==================== ANIMAÇÃO DOS PROJETOS ====================
+        // Anima os cards quando aparecem na tela
+        const projetos = document.querySelectorAll('.projeto');
+        
+        // Cria observador de interseção
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    // Adiciona animação quando elemento aparece
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Configura estado inicial e observa cada projeto
+        projetos.forEach(projeto => {
+            projeto.style.opacity = '0';
+            projeto.style.transform = 'translateY(30px)';
+            projeto.style.transition = 'all 0.5s ease';
+            observer.observe(projeto);
+        });
+
+        // ==================== MENSAGEM NO CONSOLE ====================
+        console.log('Portfólio carregado com sucesso! 🚀');
+    </script>
+</body>
+</html>
